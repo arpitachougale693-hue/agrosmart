@@ -1,0 +1,1474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>AGROSMART – AI-Assisted Crop Recommendation System (BAIPRJ506 Final Report)</title>
+<style>
+  /* ================= PRINT & PAGE SETUP (Matched to Krishi Sathi Report) ================= */
+  @page {
+    size: A4;
+    margin: 28mm 22mm 26mm 22mm;
+  }
+
+  @page cover {
+    size: A4;
+    margin: 18mm 22mm 16mm 22mm;
+  }
+
+  @page front {
+    size: A4;
+    margin: 28mm 22mm 26mm 22mm;
+    @top-right {
+      content: "AGROSMART – AI-ASSISTED CROP RECOMMENDATION SYSTEM";
+      font-family: "Times New Roman", Georgia, serif;
+      font-size: 8.5pt;
+      font-weight: bold;
+      color: #1a1a1a;
+      vertical-align: bottom;
+      padding-bottom: 11px;
+      margin-bottom: 5mm;
+      width: 100%;
+      white-space: nowrap;
+      background-image: linear-gradient(to right, #c5ba9b 0% 22%, #9bc5c9 22% 40%, #ef804d 40% 62%, #6e5645 62% 100%);
+      background-repeat: no-repeat;
+      background-position: left bottom;
+      background-size: 100% 5.5px;
+    }
+    @bottom-left {
+      content: "Dept. of AI & ML, BIET, Davanagere";
+      font-family: "Times New Roman", Georgia, serif;
+      font-size: 9pt;
+      font-weight: bold;
+      color: #1a1a1a;
+      vertical-align: top;
+      padding-top: 10px;
+      margin-top: 5mm;
+      width: 80%;
+      white-space: nowrap;
+      background-image: linear-gradient(to right, #c5ba9b 0% 27.5%, #9bc5c9 27.5% 50%, #ef804d 50% 77.5%, #6e5645 77.5% 100%);
+      background-repeat: no-repeat;
+      background-position: left top;
+      background-size: 100% 5.5px;
+    }
+    @bottom-right {
+      content: counter(page, lower-roman);
+      font-family: "Times New Roman", Georgia, serif;
+      font-size: 9.5pt;
+      color: #1a1a1a;
+      vertical-align: top;
+      padding-top: 10px;
+      margin-top: 5mm;
+      width: 20%;
+      background-image: linear-gradient(#6e5645, #6e5645);
+      background-repeat: no-repeat;
+      background-position: left top;
+      background-size: 100% 5.5px;
+    }
+  }
+
+  @page main {
+    size: A4;
+    margin: 28mm 22mm 26mm 22mm;
+    counter-increment: mainpg;
+    @top-right {
+      content: "AGROSMART – AI-ASSISTED CROP RECOMMENDATION SYSTEM";
+      font-family: "Times New Roman", Georgia, serif;
+      font-size: 8.5pt;
+      font-weight: bold;
+      color: #1a1a1a;
+      vertical-align: bottom;
+      padding-bottom: 11px;
+      margin-bottom: 5mm;
+      width: 100%;
+      white-space: nowrap;
+      background-image: linear-gradient(to right, #c5ba9b 0% 22%, #9bc5c9 22% 40%, #ef804d 40% 62%, #6e5645 62% 100%);
+      background-repeat: no-repeat;
+      background-position: left bottom;
+      background-size: 100% 5.5px;
+    }
+    @bottom-left {
+      content: "Dept. of AI & ML, BIET, Davanagere";
+      font-family: "Times New Roman", Georgia, serif;
+      font-size: 9pt;
+      font-weight: bold;
+      color: #1a1a1a;
+      vertical-align: top;
+      padding-top: 10px;
+      margin-top: 5mm;
+      width: 80%;
+      white-space: nowrap;
+      background-image: linear-gradient(to right, #c5ba9b 0% 27.5%, #9bc5c9 27.5% 50%, #ef804d 50% 77.5%, #6e5645 77.5% 100%);
+      background-repeat: no-repeat;
+      background-position: left top;
+      background-size: 100% 5.5px;
+    }
+    @bottom-right {
+      content: counter(mainpg, decimal);
+      font-family: "Times New Roman", Georgia, serif;
+      font-size: 9.5pt;
+      color: #1a1a1a;
+      vertical-align: top;
+      padding-top: 10px;
+      margin-top: 5mm;
+      width: 20%;
+      background-image: linear-gradient(#6e5645, #6e5645);
+      background-repeat: no-repeat;
+      background-position: left top;
+      background-size: 100% 5.5px;
+    }
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: "Times New Roman", "Nirmala UI", "Noto Sans Kannada", "Noto Sans Devanagari", Times, Georgia, serif;
+    font-size: 11.5pt;
+    line-height: 1.56;
+    color: #111111;
+    margin: 0;
+    padding: 0;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* Decorative bars handled cleanly in @page margin boxes (zero overlap) */
+  .accent-bar { display: none; }
+
+  .page-break {
+    break-before: page;
+    page-break-before: always;
+  }
+
+  .cover-page {
+    page: cover;
+    break-after: page;
+    page-break-after: always;
+    text-align: center;
+    padding-top: 10px;
+    position: relative;
+  }
+
+  .front-section {
+    page: front;
+    break-after: page;
+    page-break-after: always;
+  }
+
+  .chapter {
+    page: main;
+    break-before: page;
+    page-break-before: always;
+  }
+
+  .chapter-first {
+    page: main;
+    break-before: page;
+    page-break-before: always;
+  }
+
+  .no-bar-cover {
+    background: white;
+  }
+
+  /* Cover typography */
+  .vtu-title {
+    font-size: 16pt;
+    font-weight: bold;
+    letter-spacing: 0.4px;
+    margin: 8px 0 4px 0;
+  }
+  .vtu-sub {
+    font-size: 11.2pt;
+    margin: 0 0 28px 0;
+  }
+  .emblem-placeholder {
+    font-style: italic;
+    font-size: 10.2pt;
+    color: #222;
+    display: inline-block;
+    padding: 16px 24px;
+    margin: 14px 0 28px 0;
+  }
+  .report-kind {
+    font-size: 12.8pt;
+    font-weight: bold;
+    margin: 10px 0 6px 0;
+  }
+  .project-title {
+    font-size: 16.5pt;
+    font-weight: bold;
+    line-height: 1.35;
+    margin: 8px 10px 10px 10px;
+  }
+  .sdg-tag {
+    font-size: 11.6pt;
+    font-weight: bold;
+    margin: 6px 0 24px 0;
+  }
+  .italic-note {
+    font-style: italic;
+    font-size: 11pt;
+    margin: 6px 0;
+  }
+  .degree-line {
+    font-size: 12.2pt;
+    font-weight: bold;
+    margin: 6px 0 24px 0;
+  }
+  .assoc-heading {
+    font-size: 11.2pt;
+    font-weight: bold;
+    margin: 10px 0 12px 0;
+  }
+  .assoc-table {
+    width: 68%;
+    margin: 0 auto 24px auto;
+    border-collapse: collapse;
+    font-size: 11pt;
+  }
+  .assoc-table td {
+    padding: 5px 8px;
+    border: none;
+    font-weight: bold;
+  }
+  .assoc-table td:first-child { text-align: left; }
+  .assoc-table td:last-child { text-align: right; }
+
+  .coord-grid {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10px 0 32px 0;
+    font-size: 10pt;
+  }
+  .coord-grid td {
+    width: 33.33%;
+    vertical-align: top;
+    text-align: center;
+    padding: 4px 6px;
+    border: none;
+    line-height: 1.42;
+  }
+  .dept-footer {
+    font-size: 11.4pt;
+    font-weight: bold;
+    line-height: 1.5;
+    margin-top: 12px;
+  }
+  .dept-footer .auto-line {
+    font-weight: normal;
+    font-style: italic;
+    font-size: 10.4pt;
+  }
+
+  /* Headings */
+  .page-heading {
+    text-align: center;
+    font-size: 15.5pt;
+    font-weight: bold;
+    text-transform: uppercase;
+    margin: 10px 0 20px 0;
+    letter-spacing: 0.5px;
+  }
+  .inst-header {
+    text-align: center;
+    margin-bottom: 18px;
+    line-height: 1.4;
+  }
+  .inst-header .bea { font-size: 11.2pt; font-weight: bold; }
+  .inst-header .biet { font-size: 14.5pt; font-weight: bold; margin: 3px 0; }
+  .inst-header .affil { font-size: 9.6pt; }
+  .inst-header .dept { font-size: 11.2pt; font-weight: bold; margin-top: 10px; }
+
+  .chapter-label {
+    font-size: 14.5pt;
+    font-weight: bold;
+    margin: 2px 0 8px 0;
+  }
+  .chapter-title {
+    font-size: 16.5pt;
+    font-weight: bold;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    margin: 0 0 18px 0;
+  }
+  h2 {
+    font-size: 12.8pt;
+    font-weight: bold;
+    margin: 16px 0 7px 0;
+    color: #111;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+  h3 {
+    font-size: 11.5pt;
+    font-weight: bold;
+    margin: 11px 0 5px 0;
+    color: #1f4e78;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  p {
+    text-align: justify;
+    text-indent: 28px;
+    margin: 0 0 9px 0;
+  }
+  p.no-indent {
+    text-indent: 0;
+  }
+
+  ul, ol {
+    margin: 5px 0 10px 0;
+    padding-left: 26px;
+  }
+  li {
+    text-align: justify;
+    margin-bottom: 5.5px;
+    line-height: 1.52;
+  }
+
+  /* Tables */
+  table.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 9px 0 14px 0;
+    font-size: 9.4pt;
+    line-height: 1.36;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  table.data-table thead {
+    display: table-header-group;
+  }
+  table.data-table tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  table.data-table th {
+    background-color: #1f4e78;
+    color: #ffffff;
+    font-weight: bold;
+    text-align: left;
+    padding: 7px 8px;
+    border: 1px solid #1f4e78;
+  }
+  table.data-table td {
+    padding: 6.5px 8px;
+    border: 1px solid #b9c6d4;
+    vertical-align: top;
+  }
+  table.data-table tr:nth-child(even) td {
+    background-color: #f3f6fa;
+  }
+  .table-caption {
+    font-size: 10.2pt;
+    font-weight: bold;
+    margin: 12px 0 5px 0;
+    text-indent: 0;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  /* Signature blocks */
+  .sig-grid {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 52px;
+    font-size: 10.5pt;
+  }
+  .sig-grid td {
+    width: 50%;
+    text-align: center;
+    vertical-align: top;
+    padding: 20px 14px 32px 14px;
+    border: none;
+    line-height: 1.45;
+  }
+  .sig-line {
+    border-top: 1.2px solid #222;
+    width: 78%;
+    margin: 0 auto 6px auto;
+  }
+
+  .date-place {
+    margin-top: 30px;
+    font-size: 10.6pt;
+    font-weight: bold;
+    line-height: 1.55;
+  }
+
+  /* TOC (matched to Krishi Sathi airy 2-page TOC) */
+  table.toc {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 10.5pt;
+    line-height: 1.42;
+  }
+  table.toc td {
+    padding: 2.8px 4px;
+    border: none;
+    vertical-align: top;
+  }
+  table.toc tr.toc-ch td {
+    font-weight: bold;
+    padding-top: 6px;
+  }
+  table.toc tr.toc-sub td:first-child {
+    padding-left: 26px;
+  }
+  table.toc td:last-child {
+    text-align: right;
+    width: 44px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Figures */
+  .fig-block {
+    text-align: center;
+    margin: 10px 0 16px 0;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .fig-block img {
+    max-width: 98%;
+    max-height: 335px;
+    width: auto;
+    height: auto;
+    border: 0.5px solid #d5dce4;
+    padding: 3px;
+    background: #fff;
+  }
+  .fig-block img.fig-narrow {
+    max-width: 88%;
+    max-height: 315px;
+  }
+  .fig-block img.fig-tall {
+    max-width: 98%;
+    max-height: 410px;
+  }
+  .fig-block img.fig-cm {
+    max-width: 96%;
+    max-height: 590px;
+  }
+  .fig-caption {
+    font-size: 10pt;
+    font-weight: bold;
+    font-style: italic;
+    margin-top: 6px;
+    text-align: center;
+    text-indent: 0;
+  }
+
+  /* Code snippets */
+  .snippet-title {
+    font-size: 10.2pt;
+    font-weight: bold;
+    margin: 12px 0 4px 0;
+    text-indent: 0;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+  pre.code-box {
+    background: #f5f7f9;
+    border: 1px solid #c6cfd9;
+    border-left: 3.5px solid #1f4e78;
+    padding: 10px 12px;
+    font-family: "Consolas", "Nirmala UI", "Courier New", monospace;
+    font-size: 7.9pt;
+    line-height: 1.42;
+    overflow-x: hidden;
+    white-space: pre-wrap;
+    word-break: break-word;
+    margin: 0 0 14px 0;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  code {
+    font-family: "Consolas", "Courier New", monospace;
+    font-size: 9.2pt;
+  }
+
+  /* Math box */
+  .math-box {
+    background: #f7f9fc;
+    border: 1px solid #c8d6e5;
+    padding: 9px 12px;
+    margin: 7px 0 12px 0;
+    font-family: "Cambria Math", "Times New Roman", serif;
+    font-size: 10.3pt;
+    text-align: center;
+    line-height: 1.45;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  /* References */
+  ol.refs {
+    list-style: none;
+    padding-left: 0;
+    font-size: 10.6pt;
+    line-height: 1.5;
+  }
+  ol.refs li {
+    padding-left: 30px;
+    text-indent: -30px;
+    margin-bottom: 10px;
+    text-align: justify;
+  }
+
+  .badge-pass {
+    display: inline-block;
+    background: #e6f4ea;
+    color: #137333;
+    border: 1px solid #81c995;
+    font-weight: bold;
+    font-size: 7.8pt;
+    padding: 1px 6px;
+    border-radius: 3px;
+    white-space: nowrap;
+  }
+  .nowrap {
+    white-space: nowrap;
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== COVER PAGE ==================== -->
+<div class="cover-page no-bar-cover">
+  <div class="vtu-title">VISVESVARAYA TECHNOLOGICAL UNIVERSITY</div>
+  <div class="vtu-sub">&ldquo;Jnana Sangama&rdquo;, Belagavi &ndash; 590018, Karnataka</div>
+
+  <div class="emblem-placeholder">[Insert VTU Emblem Here]</div>
+
+  <div class="report-kind">MINI PROJECT (BAIPRJ506) FINAL REPORT</div>
+  <div class="italic-note">on</div>
+  <div class="project-title">
+    &ldquo;AGROSMART &ndash; AI-Assisted Crop Recommendation System<br />
+    Based on Soil, Weather, and Market Demand&rdquo;
+  </div>
+  <div class="sdg-tag">[SDG 02 &ndash; Zero Hunger]</div>
+
+  <div class="italic-note" style="margin-top:14px;">Submitted in partial fulfillment of the requirements for the award of Degree</div>
+  <div class="degree-line">B.E. in Artificial Intelligence &amp; Machine Learning</div>
+
+  <div class="assoc-heading">PROJECT ASSOCIATES (Batch No. [XX])</div>
+  <table class="assoc-table">
+    <tr><td>[Student Name 1]</td><td>[4BD24AIXXX]</td></tr>
+    <tr><td>[Student Name 2]</td><td>[4BD24AIXXX]</td></tr>
+    <tr><td>[Student Name 3]</td><td>[4BD24AIXXX]</td></tr>
+    <tr><td>[Student Name 4]</td><td>[4BD24AIXXX]</td></tr>
+  </table>
+
+  <div class="emblem-placeholder">[Insert BIET Emblem Here]</div>
+
+  <table class="coord-grid">
+    <tr>
+      <td><strong>GUIDE</strong><br />[Guide Name]<br />[Designation]<br />Dept. of AI &amp; ML</td>
+      <td><strong>PROJECT COORDINATOR</strong><br />Dr. Naveen Kumar K R<br />Associate Professor<br />Dept. of AI &amp; ML</td>
+      <td><strong>PROGRAM COORDINATOR</strong><br />Dr. Mallikarjuna S B<br />Prof. &amp; Head<br />Dept. of AI &amp; ML</td>
+    </tr>
+  </table>
+
+  <div class="dept-footer">
+    Department of Artificial Intelligence &amp; Machine Learning<br />
+    Bapuji Institute of Engineering and Technology, Davanagere &ndash; 577004<br />
+    <span class="auto-line">An Autonomous Institute Affiliated to Visvesvaraya Technological University</span><br />
+    <div style="margin-top:8px;">Academic Year: 2026&ndash;2027<br />December 2026</div>
+  </div>
+</div>
+
+<!-- ==================== CERTIFICATE (ii) ==================== -->
+<div class="front-section">
+  <div class="accent-bar accent-top"></div>
+  <div class="accent-bar accent-bottom"></div>
+
+  <div class="inst-header">
+    <div class="bea">Bapuji Educational Association (Regd.)</div>
+    <div class="biet">Bapuji Institute of Engineering and Technology</div>
+    <div class="affil">An Autonomous Institute Affiliated to Visvesvaraya Technological University, Belagavi, Karnataka &ndash; 577004</div>
+    <div class="dept">Department of Artificial Intelligence &amp; Machine Learning</div>
+  </div>
+
+  <div class="page-heading">CERTIFICATE</div>
+
+  <p style="line-height:1.72;">
+    Certified that the mini-project work entitled <strong>&ldquo;AGROSMART &ndash; AI-Assisted Crop Recommendation System Based on Soil, Weather, and Market Demand&rdquo;</strong> was carried out by <strong>[Student Name 1] ([USN 1])</strong>, <strong>[Student Name 2] ([USN 2])</strong>, <strong>[Student Name 3] ([USN 3])</strong>, and <strong>[Student Name 4] ([USN 4])</strong>, bona fide students of Bapuji Institute of Engineering and Technology, in partial fulfillment of the requirements for the award of the Bachelor of Engineering in Artificial Intelligence and Machine Learning under Visvesvaraya Technological University, Belagavi, during the academic year 2026&ndash;2027. It is certified that all corrections and suggestions indicated during the Internal Assessment have been incorporated in the final report deposited in the departmental library. The mini-project report has been approved as it satisfies the academic requirements prescribed for the said degree.
+  </p>
+
+  <table class="sig-grid">
+    <tr>
+      <td><div class="sig-line"></div><strong>[Guide Name]</strong><br />[Designation]<br />Dept. of AI &amp; ML (Guide)</td>
+      <td><div class="sig-line"></div><strong>Dr. Naveen Kumar K R</strong><br />Associate Professor<br />Dept. of AI &amp; ML (Project Coordinator)</td>
+    </tr>
+    <tr>
+      <td><div class="sig-line"></div><strong>Dr. Mallikarjuna S B</strong><br />Prof. &amp; Head<br />Dept. of AI &amp; ML</td>
+      <td><div class="sig-line"></div><strong>Dr. H B Aravind</strong><br />Principal<br />BIET, Davanagere</td>
+    </tr>
+  </table>
+
+  <div class="date-place">
+    Date: 22-12-2026<br />
+    Place: Davanagere
+  </div>
+</div>
+
+<!-- ==================== CERTIFICATE BY THE GUIDE (iii) ==================== -->
+<div class="front-section">
+  <div class="accent-bar accent-top"></div>
+  <div class="accent-bar accent-bottom"></div>
+
+  <div class="page-heading" style="margin-top:24px;">CERTIFICATE BY THE GUIDE</div>
+
+  <p style="line-height:1.78;">
+    This is to certify that the mini-project report entitled <strong>&ldquo;AGROSMART &ndash; AI-Assisted Crop Recommendation System Based on Soil, Weather, and Market Demand&rdquo;</strong>, submitted by [Student Name 1] ([USN 1]), [Student Name 2] ([USN 2]), [Student Name 3] ([USN 3]), and [Student Name 4] ([USN 4]) to Visvesvaraya Technological University, Belagavi, in partial fulfillment of the requirements for the Mini Project under the Bachelor of Engineering program in Artificial Intelligence and Machine Learning, is a bona fide record of the work carried out by them under my supervision and guidance during the academic year 2026&ndash;2027.
+  </p>
+  <p style="line-height:1.78;">
+    The material presented in this report, in full or in part, has not been submitted to any other institution or university for the award of any degree or diploma.
+  </p>
+
+  <table class="sig-grid" style="margin-top:90px;">
+    <tr>
+      <td><div class="sig-line"></div><strong>[Guide Name]</strong><br />[Designation], Dept. of AI &amp; ML<br />Guide</td>
+      <td><div class="sig-line"></div><strong>Dr. Mallikarjuna S B</strong><br />Prof. &amp; Head, Dept. of AI &amp; ML<br />Program Coordinator</td>
+    </tr>
+  </table>
+
+  <div class="date-place" style="margin-top:60px;">
+    Date: 22-12-2026<br />
+    Place: Davanagere
+  </div>
+</div>
+
+<!-- ==================== DECLARATION (iv) ==================== -->
+<div class="front-section">
+  <div class="accent-bar accent-top"></div>
+  <div class="accent-bar accent-bottom"></div>
+
+  <div class="page-heading" style="margin-top:20px;">DECLARATION</div>
+
+  <p style="line-height:1.74;">
+    We hereby declare that the mini-project report titled <strong>&ldquo;AGROSMART &ndash; AI-Assisted Crop Recommendation System Based on Soil, Weather, and Market Demand&rdquo;</strong>, submitted in partial fulfillment of the requirements for the award of the degree of Bachelor of Engineering in Artificial Intelligence and Machine Learning, is an original piece of work carried out by us under the supervision of [Guide Name], [Designation], Department of AI &amp; ML. This work has not been submitted, either in full or in part, for the award of any other degree or certification in this or any other Institution or University.
+  </p>
+  <p style="line-height:1.74;">
+    In keeping with established academic ethics, appropriate acknowledgements have been provided wherever the ideas, findings, or contributions of others have been referenced.
+  </p>
+
+  <p class="no-indent" style="font-weight:bold; margin-top:34px; margin-bottom:10px;">Signature of the Students</p>
+  <table class="data-table" style="font-size:10.5pt;">
+    <thead>
+      <tr><th style="width:55%; text-align:center;">Name</th><th style="width:45%; text-align:center;">Signature</th></tr>
+    </thead>
+    <tbody>
+      <tr><td style="padding:14px 12px;">1. [Student Name 1] ([USN 1])</td><td></td></tr>
+      <tr><td style="padding:14px 12px;">2. [Student Name 2] ([USN 2])</td><td></td></tr>
+      <tr><td style="padding:14px 12px;">3. [Student Name 3] ([USN 3])</td><td></td></tr>
+      <tr><td style="padding:14px 12px;">4. [Student Name 4] ([USN 4])</td><td></td></tr>
+    </tbody>
+  </table>
+
+  <div class="date-place" style="margin-top:38px;">
+    Date: 22-12-2026<br />
+    Place: Davanagere
+  </div>
+</div>
+
+<!-- ==================== ACKNOWLEDGEMENT (v) ==================== -->
+<div class="front-section">
+  <div class="accent-bar accent-top"></div>
+  <div class="accent-bar accent-bottom"></div>
+
+  <div class="page-heading" style="margin-top:16px;">ACKNOWLEDGEMENT</div>
+
+  <p style="line-height:1.68;">
+    We extend our sincere gratitude to our esteemed institute, Bapuji Institute of Engineering and Technology (BIET), Davanagere, for providing us with well-qualified faculty and state-of-the-art computing laboratories that greatly supported the successful completion of this mini project.
+  </p>
+  <p style="line-height:1.68;">
+    We are profoundly thankful to our guide, <strong>[Guide Name]</strong>, [Designation], Department of Artificial Intelligence &amp; Machine Learning, BIET, Davanagere, for constant encouragement, unwavering support, and invaluable technical guidance throughout the course of this work.
+  </p>
+  <p style="line-height:1.68;">
+    We express our heartfelt thanks to the Project Coordinator, <strong>Dr. Naveen Kumar K R</strong>, Associate Professor, Department of Artificial Intelligence &amp; Machine Learning, for his continuous support and constructive feedback, which significantly strengthened the quality of our report and implementation.
+  </p>
+  <p style="line-height:1.68;">
+    Our sincere appreciation goes to <strong>Dr. Mallikarjuna S B</strong>, Professor and Head of the Department of Artificial Intelligence &amp; Machine Learning, for his guidance, encouragement, and support in providing the academic environment necessary for completing this project.
+  </p>
+  <p style="line-height:1.68;">
+    We are also grateful to our respected Principal, <strong>Dr. H B Aravind</strong>, BIET, Davanagere, for his moral support and institutional encouragement.
+  </p>
+  <p style="line-height:1.68;">
+    We thank all the teaching and non-teaching staff of the Department of Artificial Intelligence &amp; Machine Learning for their valuable assistance and suggestions. Finally, we express our deepest gratitude to our families and friends for their constant encouragement and unwavering support throughout this journey.
+  </p>
+
+  <div style="text-align:right; font-weight:bold; margin-top:46px; line-height:1.65; font-size:10.5pt;">
+    [Student Name 1] ([USN 1])<br />
+    [Student Name 2] ([USN 2])<br />
+    [Student Name 3] ([USN 3])<br />
+    [Student Name 4] ([USN 4])
+  </div>
+</div>
+
+<!-- ==================== ABSTRACT (vi) ==================== -->
+<div class="front-section">
+  <div class="accent-bar accent-top"></div>
+  <div class="accent-bar accent-bottom"></div>
+
+  <div class="page-heading" style="margin-top:16px;">ABSTRACT</div>
+
+  <p style="line-height:1.66;">
+    Agriculture sustains the livelihoods of millions of smallholder farmers across India, yet crop selection decisions frequently rely on generational intuition rather than combined agronomic suitability and real-time market economics. Selecting a crop that grows well in local soil without checking regional mandi demand or price volatility often leads to distress sales and reduced farm income. To address this challenge in alignment with United Nations Sustainable Development Goal 2 (Zero Hunger), this project presents <strong>AGROSMART</strong> &ndash; an AI-assisted, explainable, multilingual, and voice-enabled crop recommendation platform developed in Python using Streamlit and an optional FastAPI REST backend.
+  </p>
+  <p style="line-height:1.66;">
+    Unlike conventional single-model classifiers that consider only soil and climate parameters, AGROSMART employs a <strong>dual-pipeline machine learning architecture</strong> covering <strong>40 benchmark and Karnataka regional crops</strong> across <strong>9 major Karnataka mandi cities</strong> (Davangere, Bengaluru, Hubballi, Mysuru, Belagavi, Shivamogga, Mangaluru, Kalaburagi, and Mandya). First, an <strong>Agronomic Suitability Classifier</strong> engineers soil NPK ratios and aggregate features (expanding 7 raw variables to 11) and trains leakage-free <code>StandardScaler</code> pipelines using Random Forest (<strong>92.87% accuracy</strong>, weighted F1 = <strong>0.9281</strong>) and XGBoost (<strong>93.13% accuracy</strong>, weighted F1 = <strong>0.9312</strong>) on a stratified 80/20 split of 4,000 records. Second, a <strong>Market Demand &amp; Price Forecaster</strong> applies a strict chronological split to 12,960 monthly AGMARKNET-style mandi records (2024&ndash;2026) using cyclical seasonality, lag, rolling, and arrival-momentum features with an XGBoost Regressor (MAE = <strong>&#8377;727.68</strong>, RMSE = <strong>&#8377;2,400.38</strong>) to compute a normalized Demand-and-Stability Index in [0.15, 0.98].
+  </p>
+  <p style="line-height:1.66;">
+    A multi-criteria ranker blends agronomic suitability, local market demand, viability gating, and regional specialization bonuses, while <strong>SHAP TreeExplainer</strong> converts model attributions into plain-language explanations. To ensure inclusive rural adoption, AGROSMART provides complete offline localization in <strong>English, Kannada (ಕನ್ನಡ), and Hindi (हिन्दी)</strong>, a browser-based <strong>AI Voice Assistant</strong> (Web Speech API TTS/STT), privacy-preserving <strong>one-tap live GPS nearest-mandi matching</strong> via the Haversine formula, and salted <strong>PBKDF2-HMAC-SHA256 SQLite authentication</strong>. Automated verification confirms all <strong>15/15 unit and integration tests pass</strong> with average CPU inference-plus-SHAP latency of <strong>81.0 ms</strong> (XGBoost).
+  </p>
+</div>
+
+<!-- ==================== TABLE OF CONTENTS (vii) ==================== -->
+<div class="front-section">
+  <div class="accent-bar accent-top"></div>
+  <div class="accent-bar accent-bottom"></div>
+
+  <div class="page-heading" style="margin-top:8px; margin-bottom:10px;">TABLE OF CONTENTS</div>
+  <table class="toc">
+    <tr><td>Certificate</td><td>ii</td></tr>
+    <tr><td>Certificate by the Guide</td><td>iii</td></tr>
+    <tr><td>Declaration</td><td>iv</td></tr>
+    <tr><td>Acknowledgement</td><td>v</td></tr>
+    <tr><td>Abstract</td><td>vi</td></tr>
+    <tr><td>Table of Contents</td><td>vii</td></tr>
+    <tr class="toc-ch"><td>Chapter 1: INTRODUCTION</td><td>1</td></tr>
+    <tr class="toc-sub"><td>1.1 Background of the Problem Domain</td><td>1</td></tr>
+    <tr class="toc-sub"><td>1.2 Motivation and Relevance</td><td>1</td></tr>
+    <tr class="toc-sub"><td>1.3 Problem Statement</td><td>2</td></tr>
+    <tr class="toc-sub"><td>1.4 Aim and Scope</td><td>2</td></tr>
+    <tr class="toc-sub"><td>1.5 Applications in Real World</td><td>2</td></tr>
+    <tr class="toc-sub"><td>1.6 Summary of Chapter</td><td>2</td></tr>
+    <tr class="toc-ch"><td>Chapter 2: LITERATURE SURVEY</td><td>3</td></tr>
+    <tr class="toc-sub"><td>2.1 Review of Existing Research</td><td>3</td></tr>
+    <tr class="toc-sub"><td>2.2 Summary of Existing Methods</td><td>3</td></tr>
+    <tr class="toc-sub"><td>2.3 Comparison of Approaches</td><td>4</td></tr>
+    <tr class="toc-sub"><td>2.4 Problem Statement &amp; Research Gap</td><td>4</td></tr>
+    <tr class="toc-sub"><td>2.5 Project Objectives</td><td>4</td></tr>
+    <tr class="toc-ch"><td>Chapter 3: SYSTEM REQUIREMENTS AND SPECIFICATIONS</td><td>5</td></tr>
+    <tr class="toc-sub"><td>3.1 Hardware Requirements</td><td>5</td></tr>
+    <tr class="toc-sub"><td>3.2 Software Requirements</td><td>5</td></tr>
+    <tr class="toc-ch"><td>Chapter 4: METHODOLOGY</td><td>6</td></tr>
+    <tr class="toc-sub"><td>4.1 Dataset Description</td><td>6</td></tr>
+    <tr class="toc-sub"><td>4.2 System Architecture</td><td>7</td></tr>
+    <tr class="toc-sub"><td>4.3 Algorithms Used</td><td>8</td></tr>
+    <tr class="toc-sub"><td>4.4 Why These Algorithms?</td><td>10</td></tr>
+    <tr class="toc-sub"><td>4.5 Mathematical Overview</td><td>10</td></tr>
+    <tr class="toc-sub"><td>4.6 Model Training Process</td><td>11</td></tr>
+    <tr class="toc-ch"><td>Chapter 5: IMPLEMENTATION DETAILS</td><td>12</td></tr>
+    <tr class="toc-sub"><td>5.1 Code Snippets</td><td>12</td></tr>
+    <tr class="toc-sub"><td>5.2 Core Application Modules</td><td>13</td></tr>
+    <tr class="toc-sub"><td>5.3 Application Interface &amp; Functional Views</td><td>14</td></tr>
+    <tr class="toc-sub"><td>5.4 Runtime Observations</td><td>14</td></tr>
+    <tr class="toc-sub"><td>5.5 Tools and Libraries Description</td><td>15</td></tr>
+    <tr class="toc-ch"><td>Chapter 6: RESULTS AND ANALYSIS</td><td>16</td></tr>
+    <tr class="toc-sub"><td>6.1 Performance Metrics</td><td>16</td></tr>
+    <tr class="toc-sub"><td>6.2 Graphs and Experimental Visualizations</td><td>17</td></tr>
+    <tr class="toc-sub"><td>6.3 Interpretation and Sample Case Studies</td><td>19</td></tr>
+    <tr class="toc-ch"><td>Chapter 7: CONCLUSION AND FUTURE WORK</td><td>20</td></tr>
+    <tr class="toc-sub"><td>7.1 Conclusion</td><td>20</td></tr>
+    <tr class="toc-sub"><td>7.2 Key Findings</td><td>20</td></tr>
+    <tr class="toc-sub"><td>7.3 Limitations</td><td>20</td></tr>
+    <tr class="toc-sub"><td>7.4 Future Work</td><td>21</td></tr>
+    <tr class="toc-ch"><td>REFERENCES</td><td>22</td></tr>
+    <tr class="toc-ch"><td>APPENDIX</td><td>23</td></tr>
+  </table>
+</div>
+
+<!-- ==================== CHAPTER 1 ==================== -->
+<div class="chapter-first">
+  <div class="accent-bar accent-top"></div>
+  <div class="accent-bar accent-bottom"></div>
+
+  <div class="chapter-label">Chapter 1</div>
+  <div class="chapter-title">INTRODUCTION</div>
+
+  <h2>1.1 Background of the Problem Domain</h2>
+  <p>
+    Agriculture remains a primary pillar of India&rsquo;s rural economy, employing a substantial share of the workforce and anchoring national food security. However, smallholder and marginal farmers continue to face recurring income instability due to suboptimal crop selection. Selecting a crop purely from habit or informal peer advice ignores two tightly coupled realities: (i) the biochemical and climatic compatibility of the farm&rsquo;s soil macronutrients (Nitrogen, Phosphorus, Potassium), pH, temperature, humidity, and rainfall; and (ii) local Agricultural Produce Market Committee (APMC/mandi) price trends, seasonal arrival volumes, and volatility.
+  </p>
+  <p>
+    Recent advances in supervised machine learning, time-series forecasting, and Explainable Artificial Intelligence (XAI) allow decision-support platforms to transform tabular soil-test reports and historical market records into transparent, actionable crop recommendations. Combining agronomic suitability modeling with city-level market intelligence empowers cultivators to plant crops that are both biologically viable and economically resilient.
+  </p>
+
+  <h2>1.2 Motivation and Relevance</h2>
+  <p>
+    Most academic crop recommendation prototypes stop at training a classifier on a 22-crop benchmark dataset and outputting a bare English crop name with no explanation or economic context. Such systems leave critical gaps in practical deployment: regional Karnataka crops such as Ragi, Arecanut, Cardamom, Chilli, Turmeric, and Onion are often absent; black-box predictions offer little justification to build farmer trust; English-only dashboards exclude rural cultivators who prefer Kannada or Hindi; and manual city lookup slows mobile use.
+  </p>
+  <p>
+    The motivation behind <strong>AGROSMART</strong> is to bridge these gaps through an accessible, pure-software web application built entirely on open-source Python tools. By integrating dual ML pipelines (agronomic classification and mandi price forecasting), plain-language SHAP explanations, offline trilingual support (English, Kannada, and Hindi), browser-native AI voice interaction, and privacy-preserving live GPS nearest-mandi detection, AGROSMART aligns directly with <strong>United Nations SDG 2 (Zero Hunger)</strong>, while supporting <strong>SDG 1 (No Poverty)</strong> and <strong>SDG 8 (Decent Work and Economic Growth)</strong>.
+  </p>
+
+  <h2>1.3 Problem Statement</h2>
+  <p>
+    Smallholder farmers often suffer low yield returns and post-harvest price shocks because crop choices are made without jointly evaluating farm-level soil/weather suitability and local mandi demand stability. Existing digital tools frequently overlook regional crop diversity, lack transparent reasoning behind recommendations, depend on English-only text interfaces, and require external paid services. There is a clear need for a lightweight, explainable, multilingual, and voice-assisted decision-support system that recommends agronomically viable and economically promising crops tailored to a farmer&rsquo;s exact soil profile and nearest regional market.
+  </p>
+
+  <h2>1.4 Aim and Scope</h2>
+  <p>
+    The primary aim of this mini-project is to design, implement, test, and evaluate <strong>AGROSMART</strong>, an end-to-end AI-assisted crop recommendation platform combining soil/weather analytics, market forecasting, XAI, and regional accessibility. The project scope comprises:
+  </p>
+  <ul>
+    <li><strong>Core ML Scope:</strong> Dual-pipeline ML backend spanning 40 crops (including major Karnataka staples, pulses, oilseeds, spices, and horticulture crops) and 9 Karnataka mandi cities (Davangere, Bengaluru, Hubballi, Mysuru, Belagavi, Shivamogga, Mangaluru, Kalaburagi, and Mandya) across 36 monthly periods (2024&ndash;2026).</li>
+    <li><strong>Explainability &amp; Decision Logic:</strong> Multi-criteria weighted scoring with configurable agronomic-vs-market weights, viability gating, regional specialization alignment, and <code>shap.TreeExplainer</code> plain-language rationale generation.</li>
+    <li><strong>Accessibility &amp; Security Scope:</strong> Full offline English, Kannada, and Hindi localization; browser Web Speech API voice output/input; one-tap HTML5 GPS nearest-mandi matching computed strictly on-device/locally via the Haversine formula; SQLite user authentication with salted PBKDF2-HMAC-SHA256 hashing; and an optional FastAPI REST service.</li>
+  </ul>
+
+  <h2>1.5 Applications in Real World</h2>
+  <ul>
+    <li><strong>Pre-Sowing Crop Planning:</strong> Farmers enter soil health card metrics (N, P, K, pH) and seasonal weather estimates to shortlist the top-ranked crops before purchasing seeds or fertilizers.</li>
+    <li><strong>Market-Aware Diversification:</strong> Cultivators compare expected modal prices and volatility across nearby Karnataka APMC markets to reduce oversupply and distress selling.</li>
+    <li><strong>Inclusive Rural Advisory:</strong> Kannada and Hindi voice readouts enable low-literacy and non-English-speaking farmers to understand <em>why</em> a crop is recommended and read practical cultivation tips.</li>
+    <li><strong>Extension &amp; API Integration:</strong> Agricultural extension officers, Raitha Samparka Kendras, and third-party mobile clients can consume recommendations programmatically via the documented FastAPI REST endpoints.</li>
+  </ul>
+
+  <h2>1.6 Summary of Chapter</h2>
+  <p>
+    This chapter presented the agricultural context and dual-gap challenge motivating AGROSMART, formulated the problem statement and SDG 2 alignment, defined the project aim and scope, and highlighted practical real-world applications. Chapter 2 reviews existing scholarly work and formalizes the project objectives.
+  </p>
+</div>
+
+<!-- ==================== CHAPTER 2 ==================== -->
+<div class="chapter">
+  <div class="accent-bar accent-top"></div>
+  <div class="accent-bar accent-bottom"></div>
+
+  <div class="chapter-label">Chapter 2</div>
+  <div class="chapter-title">LITERATURE SURVEY</div>
+
+  <h2>2.1 Review of Existing Research</h2>
+  <p>
+    Precision agriculture research has increasingly shifted toward data-driven crop selection powered by ensemble tree algorithms, gradient boosting, time-series price modeling, and explainable AI. Breiman (2001) introduced <strong>Random Forest</strong>, demonstrating strong generalization and resistance to overfitting on noisy tabular datasets through bootstrap aggregation and random feature subspacing. Chen and Guestrin (2016) introduced <strong>XGBoost</strong> (Extreme Gradient Boosting), establishing a scalable, regularized gradient-boosted decision tree framework widely adopted for both structured classification and tabular forecasting.
+  </p>
+  <p>
+    In the crop recommendation domain, Pudumalar et al. (2017) proposed an ensemble majority-voting recommender combining Random Tree, CHAID, K-NN, and Naive Bayes on soil properties to improve accuracy over standalone learners. Kumar et al. (2020) and Kulkarni et al. (2018) evaluated tree-based classifiers using NPK, temperature, humidity, pH, and rainfall parameters, showing that ensemble methods outperform linear baselines in capturing nonlinear nutrient interactions. More recently, Priya et al. (2023) highlighted the importance of pairing agronomic predictors with market dynamics so recommendations remain profitable after harvest.
+  </p>
+  <p>
+    On the interpretability front, Lundberg and Lee (2017) formulated <strong>SHAP (SHapley Additive exPlanations)</strong> based on cooperative game theory, and Lundberg et al. (2020) introduced <code>TreeExplainer</code> to compute exact, polynomial-time Shapley values for tree ensembles. In agricultural advisory interfaces, transparent local feature attributions help farmers verify whether recommendations align with known soil deficiencies or rainfall patterns. Meanwhile, studies on regional mandi price forecasting (e.g., Paul et al., 2022) confirm that lag prices, rolling volatility statistics, and cyclical month encodings effectively capture seasonal harvest price swings without requiring heavy deep-sequence infrastructure.
+  </p>
+
+  <h2>2.2 Summary of Existing Methods</h2>
+  <ul>
+    <li><strong>Static Rule-Based Advisories:</strong> Traditional calendars offer broad regional guidance but cannot adapt dynamically to farm-specific NPK soil-test results or shifting mandi prices.</li>
+    <li><strong>Soil-Only ML Classifiers:</strong> Single-stage Random Forest, SVM, or Decision Tree classifiers achieve high agronomic accuracy but ignore post-harvest profitability, price volatility, and regional buyer demand.</li>
+    <li><strong>Black-Box Predictions:</strong> Models that emit only a crop label without local feature importance fail to build trust among farmers and agronomists.</li>
+    <li><strong>English-Only Web Forms:</strong> Prototypes lacking multilingual dictionaries, voice interfaces, and GPS-based localization create high adoption friction for rural Indian cultivators.</li>
+  </ul>
+
+  <h2>2.3 Comparison of Approaches</h2>
+  <div class="table-caption">Table 2.1: Comparison of Existing Crop Recommendation Approaches</div>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th style="width:20%;">Study</th>
+        <th style="width:27%;">Method / Framework</th>
+        <th style="width:23%;">Focus / Key Strength</th>
+        <th style="width:30%;">Identified Gap</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Pudumalar et al. (2017)</td>
+        <td>Ensemble Voting (RT, CHAID, K-NN, NB)</td>
+        <td>Multi-classifier soil suitability prediction</td>
+        <td>No mandi price forecast, no XAI, no regional UI</td>
+      </tr>
+      <tr>
+        <td>Kulkarni et al. (2018)</td>
+        <td>Random Forest &amp; Naive Bayes</td>
+        <td>Improved accuracy via ensemble soil modeling</td>
+        <td>Limited crop count; excludes market demand &amp; voice</td>
+      </tr>
+      <tr>
+        <td>Kumar et al. (2020)</td>
+        <td>Supervised ML (SVM, RF, DT)</td>
+        <td>NPK and weather-based crop matching</td>
+        <td>No city-level ranking or SHAP justification</td>
+      </tr>
+      <tr>
+        <td>Paul et al. (2022)</td>
+        <td>ML Time-Series Mandi Forecasting</td>
+        <td>Captures seasonal commodity price dynamics</td>
+        <td>Not integrated into an agronomic crop recommender</td>
+      </tr>
+      <tr>
+        <td><strong>AGROSMART (Proposed)</strong></td>
+        <td><strong>RF/XGBoost + XGBRegressor + SHAP + i18n/Voice</strong></td>
+        <td><strong>40 crops, 9 cities, XAI, EN/KN/HI voice, GPS, Auth</strong></td>
+        <td><strong>Unifies agronomy, economics, explainability &amp; access</strong></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>2.4 Problem Statement &amp; Research Gap</h2>
+  <p>
+    Existing literature lacks an integrated, lightweight, pure-software platform that combines leakage-free 40-crop agronomic classification (with engineered NPK ratios), chronologically validated regional mandi price forecasting, multi-criteria ranking, SHAP plain-language explanations, offline trilingual support (EN/KN/HI), voice interaction, privacy-preserving GPS mandi detection, and secure user authentication inside a single accessible dashboard and REST API.
+  </p>
+
+  <h2>2.5 Project Objectives</h2>
+  <ul>
+    <li><strong>Objective 1:</strong> To build reproducible preprocessing and feature engineering pipelines for both agronomic soil/weather data (NPK ratios and sum) and monthly mandi market time series (cyclical month, lags, rolling stats, arrival momentum).</li>
+    <li><strong>Objective 2:</strong> To train, evaluate, and compare leakage-free Random Forest and XGBoost classifiers across 40 crops using Accuracy, Weighted Precision, Recall, F1-score, and Confusion Matrix.</li>
+    <li><strong>Objective 3:</strong> To train an XGBoost price forecaster using a strict chronological split evaluated via MAE and RMSE, and derive a normalized per-city Demand-and-Stability Index.</li>
+    <li><strong>Objective 4:</strong> To implement a multi-criteria ranker with configurable weights, viability gating, regional specialization alignment, and plain-language SHAP explanations.</li>
+    <li><strong>Objective 5:</strong> To deliver an inclusive Streamlit dashboard (with optional FastAPI backend) featuring English/Kannada/Hindi localization, browser AI Voice Assistant, one-tap GPS nearest-mandi matching, SQLite authentication, and automated pytest verification.</li>
+  </ul>
+</div>
+
+<!-- ==================== CHAPTER 3 ==================== -->
+<div class="chapter">
+  <div class="accent-bar accent-top"></div>
+  <div class="accent-bar accent-bottom"></div>
+
+  <div class="chapter-label">Chapter 3</div>
+  <div class="chapter-title">SYSTEM REQUIREMENTS AND SPECIFICATIONS</div>
+
+  <h2>3.1 Hardware Requirements</h2>
+  <p>
+    Because AGROSMART relies on efficient gradient-boosted trees, Random Forest pipelines, and browser-native speech/geolocation APIs rather than GPU-heavy deep neural networks, it runs smoothly on standard consumer laptops and CPU-based web hosts. End-users require only a smartphone or desktop computer with a modern web browser.
+  </p>
+
+  <div class="table-caption">Table 3.1: Hardware Requirements Specification</div>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th style="width:26%;">Component</th>
+        <th style="width:37%;">Minimum Requirement</th>
+        <th style="width:37%;">Recommended Specification</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Processor (CPU)</td><td>Intel Core i3 (8th Gen) / AMD Ryzen 3</td><td>Intel Core i5 (10th Gen) / AMD Ryzen 5+</td></tr>
+      <tr><td>System Memory (RAM)</td><td>8 GB</td><td>16 GB</td></tr>
+      <tr><td>Storage</td><td>256 GB SSD (&ge; 200 MB free for artifacts)</td><td>512 GB SSD</td></tr>
+      <tr><td>GPU (Optional)</td><td>Integrated Graphics (CPU-only supported)</td><td>Not required for training or inference</td></tr>
+      <tr><td>Peripherals (End-User)</td><td>Standard display &amp; browser</td><td>Microphone, speaker &amp; GPS (for voice/location)</td></tr>
+    </tbody>
+  </table>
+
+  <h2 class="page-break" style="margin-top:0;">3.2 Software Requirements</h2>
+  <p>
+    The complete software stack used to engineer datasets, train and serialize models, serve the optional REST API, run the multilingual web dashboard, and verify functionality is summarized in Table 3.2.
+  </p>
+
+  <div class="table-caption">Table 3.2: Software Requirements Specification</div>
+  <table class="data-table" style="font-size:9.1pt; line-height:1.32;">
+    <thead>
+      <tr>
+        <th style="width:24%;">Category</th>
+        <th style="width:28%;">Tool / Library</th>
+        <th style="width:48%;">Purpose in AGROSMART</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Operating System</td><td>Windows 10/11 or Ubuntu 22.04 LTS</td><td>Development, model training, testing, and deployment</td></tr>
+      <tr><td>Programming Language</td><td>Python 3.11 / 3.12</td><td>Core ML backend, API server, and frontend logic</td></tr>
+      <tr><td>ML &amp; Data Stack</td><td>scikit-learn, XGBoost, NumPy, Pandas</td><td>Pipelines, Random Forest, XGBClassifier, XGBRegressor, feature engineering, evaluation</td></tr>
+      <tr><td>Explainability (XAI)</td><td>SHAP (<code>TreeExplainer</code>)</td><td>Exact local feature attributions for plain-language explanations</td></tr>
+      <tr><td>Model Serialization</td><td>Joblib &amp; JSON</td><td>Persisting fitted pipelines, label encoder, metrics, and city market summaries</td></tr>
+      <tr><td>Web Frontend</td><td>Streamlit (&ge; 1.35), Plotly, Matplotlib</td><td>Interactive dashboard, sliders, charts, <code>components.v2</code> GPS locator</td></tr>
+      <tr><td>REST API (Optional)</td><td>FastAPI, Uvicorn, Pydantic, HTTPX</td><td>Typed REST endpoints: <code>/health</code>, <code>/metadata</code>, <code>/recommend</code>, <code>/market-trends</code></td></tr>
+      <tr><td>Auth &amp; Database</td><td>SQLite3, hashlib, hmac, secrets</td><td>Standard-library PBKDF2-HMAC-SHA256 salted password authentication</td></tr>
+      <tr><td>Voice &amp; Geolocation</td><td>Browser Web Speech &amp; Geolocation APIs</td><td>TTS/STT in <code>en-IN</code>, <code>kn-IN</code>, <code>hi-IN</code>; local Haversine matching</td></tr>
+      <tr><td>Testing &amp; VCS</td><td>Pytest, Git, GitHub</td><td>15 automated unit/integration tests and source version control</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ==================== CHAPTER 4 ==================== -->
+<div class="chapter">
+  <div class="accent-bar accent-top"></div>
+  <div class="accent-bar accent-bottom"></div>
+
+  <div class="chapter-label">Chapter 4</div>
+  <div class="chapter-title">METHODOLOGY</div>
+
+  <h2>4.1 Dataset Description</h2>
+  <p>
+    AGROSMART integrates two reproducible, structured CSV datasets generated by <code>backend/generate_datasets.py</code> with fixed random seeds (<code>RANDOM_SEED = 42</code>) to ensure full experimental repeatability:
+  </p>
+  <ul>
+    <li><strong>Agronomic Soil &amp; Weather Dataset (<code>crop_recommendation.csv</code>):</strong> Contains <strong>4,000 labeled records</strong> (100 balanced samples &times; <strong>40 crops</strong>) with <strong>zero missing values</strong> across seven raw attributes: Nitrogen (N), Phosphorus (P), Potassium (K), temperature (&deg;C), relative humidity (%), soil pH, and seasonal rainfall (mm). Crop coverage spans staple cereals (Rice, Wheat, Maize, Ragi, Jowar, Bajra), pulses (Chickpea, Pigeonpeas, Blackgram, Mungbean, Lentil, Kidneybeans, Mothbeans), oilseeds (Groundnut, Soybean, Sunflower, Sesame, Mustard), commercial/plantation crops (Sugarcane, Cotton, Jute, Coffee, Arecanut, Coconut), spices &amp; vegetables (Black Pepper, Cardamom, Turmeric, Chilli, Tomato, Onion, Potato), and fruits (Pomegranate, Banana, Mango, Grapes, Watermelon, Muskmelon, Apple, Orange, Papaya).</li>
+    <li><strong>AGMARKNET-Style Mandi Market Dataset (<code>agmarknet_market_data.csv</code>):</strong> Contains <strong>12,960 monthly records</strong> (<strong>9 Karnataka cities &times; 40 crops &times; 36 months</strong>, from <code>2024-01-15</code> to <code>2026-12-15</code>) with <strong>zero missing values</strong>. Columns record <code>arrival_date</code>, <code>state</code>, <code>market</code>, <code>commodity</code>, <code>arrivals_tonnes</code>, <code>min_price</code>, <code>max_price</code>, and <code>modal_price</code> (INR/quintal). Regional specialization multipliers model authentic Karnataka cropping belts (e.g., Pigeonpeas/Pulses in Kalaburagi, Arecanut/Pepper in Shivamogga &amp; Mangaluru, Cotton/Maize in Davangere &amp; Hubballi, Sugarcane/Ragi in Mandya &amp; Mysuru).</li>
+  </ul>
+
+  <div class="table-caption">Table 4.1: Statistical Summary of Agronomic Dataset Features (n = 4,000, 0 Missing Values)</div>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Feature</th>
+        <th>Unit</th>
+        <th>Minimum</th>
+        <th>Mean</th>
+        <th>Maximum</th>
+        <th>Validation Rule</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Nitrogen (N)</td><td>kg/ha</td><td>0.00</td><td>61.04</td><td>140.00</td><td>N &ge; 0</td></tr>
+      <tr><td>Phosphorus (P)</td><td>kg/ha</td><td>5.00</td><td>52.32</td><td>145.00</td><td>P &ge; 0</td></tr>
+      <tr><td>Potassium (K)</td><td>kg/ha</td><td>5.00</td><td>55.02</td><td>205.00</td><td>K &ge; 0</td></tr>
+      <tr><td>Temperature</td><td>&deg;C</td><td>8.80</td><td>25.39</td><td>44.00</td><td>Finite numeric</td></tr>
+      <tr><td>Humidity</td><td>%</td><td>14.00</td><td>69.46</td><td>100.00</td><td>0 &le; Humidity &le; 100</td></tr>
+      <tr><td>Soil pH</td><td>pH scale</td><td>3.50</td><td>6.48</td><td>9.90</td><td>0 &le; pH &le; 14</td></tr>
+      <tr><td>Rainfall</td><td>mm</td><td>20.00</td><td>105.32</td><td>300.00</td><td>Rainfall &ge; 0</td></tr>
+    </tbody>
+  </table>
+
+  <h2>4.2 System Architecture</h2>
+  <p>
+    AGROSMART follows a clean, four-layer modular architecture that separates user interaction from validation, geolocation, machine learning inference, explainability, localization, and persistence. The Streamlit dashboard can invoke the Python recommendation service directly or communicate with an optional FastAPI REST backend (<code>backend/api.py</code>).
+  </p>
+
+  <div class="fig-block page-break" style="margin-top:6px;">
+    <img src="images/fig4_1_architecture.png" alt="AGROSMART System Architecture" class="fig-tall" />
+    <div class="fig-caption">Figure 4.1: Overall System Architecture of AGROSMART</div>
+  </div>
+
+  <div class="fig-block" style="margin-top:26px;">
+    <img src="images/fig4_2_dfd.png" alt="Data Flow Diagram Level 1" class="fig-tall" />
+    <div class="fig-caption">Figure 4.2: Data Flow Diagram (Level 1) &ndash; AGROSMART</div>
+  </div>
+
+  <div class="fig-block page-break" style="margin-top:4px;">
+    <img src="images/fig4_3_preprocessing.png" alt="Dual Preprocessing Workflow" />
+    <div class="fig-caption">Figure 4.3: Dual Data Preprocessing and Feature Engineering Workflow</div>
+  </div>
+
+  <h2>4.3 Algorithms Used</h2>
+  <p>
+    Three complementary machine learning and algorithmic modules power the recommendation engine:
+  </p>
+  <ul>
+    <li><strong>Random Forest Classifier (<code>agronomic_rf.joblib</code>):</strong> An ensemble of 200 decision trees (<code>max_depth=16</code>, <code>random_state=42</code>) wrapped inside a scikit-learn <code>Pipeline</code> with <code>StandardScaler</code>. It produces calibrated multi-class suitability probabilities across all 40 crops.</li>
+    <li><strong>XGBoost Classifier (<code>agronomic_xgb.joblib</code>):</strong> Regularized gradient-boosted trees (<code>n_estimators=200</code>, <code>learning_rate=0.08</code>, <code>max_depth=5</code>, <code>subsample=0.9</code>, <code>colsample_bytree=0.9</code>, <code>eval_metric='mlogloss'</code>) inside a leakage-free scaled pipeline. Users can also select a <strong>50/50 RF + XGBoost Ensemble</strong> mode at runtime.</li>
+    <li><strong>XGBoost Regressor (<code>market_xgb.joblib</code>):</strong> Gradient-boosted time-series forecaster (<code>n_estimators=250</code>, <code>learning_rate=0.06</code>, <code>max_depth=5</code>) trained on 11 market features (encoded market &amp; commodity, cyclical month sine/cosine, arrival volume, price lag-1, lag-3, 3-month rolling mean/std, and arrival momentum).</li>
+    <li><strong>SHAP TreeExplainer &amp; Haversine Geolocation:</strong> Local Shapley attributions explain why a crop scored strongly or weakly, while the great-circle Haversine formula matches live browser GPS coordinates to the nearest of 9 Karnataka mandis entirely locally.</li>
+  </ul>
+
+  <div class="fig-block" style="margin-top:16px;">
+    <img src="images/fig4_4_dual_ml.png" alt="Dual-Pipeline ML Ranking Workflow" />
+    <div class="fig-caption">Figure 4.4: Dual-Pipeline ML Scoring, Viability Gating, and Multi-Criteria Ranking Workflow</div>
+  </div>
+
+  <div class="fig-block page-break" style="margin-top:8px;">
+    <img src="images/fig4_5_i18n_voice.png" alt="Multilingual, GPS and AI Voice Logic" class="fig-tall" />
+    <div class="fig-caption">Figure 4.5: Multilingual (EN / KN / HI), Live GPS, and AI Voice Workflow Logic</div>
+  </div>
+
+  <div class="fig-block" style="margin-top:30px;">
+    <img src="images/fig4_6_e2e_workflow.png" alt="Complete End-to-End System Workflow" class="fig-tall" />
+    <div class="fig-caption">Figure 4.6: Complete End-to-End AGROSMART System Workflow</div>
+  </div>
+
+  <div class="fig-block page-break" style="margin-top:8px;">
+    <img src="images/fig4_7_use_case.png" alt="Use Case Diagram" class="fig-narrow" />
+    <div class="fig-caption">Figure 4.7: Use Case Diagram for AGROSMART</div>
+  </div>
+
+  <h2 style="margin-top:24px;">4.4 Why These Algorithms?</h2>
+  <p>
+    Tree ensembles (Random Forest and XGBoost) consistently outperform deep neural networks and linear classifiers on medium-sized tabular datasets with mixed physical units and sharp threshold boundaries (such as soil pH windows or monsoon rainfall ranges). They also run natively on CPU with millisecond latency and integrate seamlessly with <code>shap.TreeExplainer</code> for exact, fast local explanations. Using a dedicated offline <code>i18n</code> dictionary rather than an external cloud translation API guarantees zero network failures, instant language switching, and consistent agricultural terminology across Kannada and Hindi. Similarly, performing Haversine nearest-mandi lookup locally avoids leaking farmers&rsquo; GPS coordinates to third-party geocoding APIs.
+  </p>
+
+  <h2 class="page-break" style="margin-top:0;">4.5 Mathematical Overview</h2>
+  <p class="no-indent"><strong>1. Engineered Agronomic Features</strong> (with &epsilon; = 10<sup>&minus;5</sup> for numerical stability):</p>
+  <div class="math-box">
+    N_P_ratio = N / (P + &epsilon;), &nbsp;&nbsp; N_K_ratio = N / (K + &epsilon;), &nbsp;&nbsp; P_K_ratio = P / (K + &epsilon;), &nbsp;&nbsp; NPK_sum = N + P + K
+  </div>
+
+  <p class="no-indent"><strong>2. Cyclical Seasonality &amp; Arrival Momentum</strong> (for month <em>m</em> &isin; {1,&hellip;,12}):</p>
+  <div class="math-box">
+    sin_month = sin(2&pi;m / 12), &nbsp;&nbsp; cos_month = cos(2&pi;m / 12)<br />
+    arrival_momentum = (A<sub>t</sub> &minus; MA<sub>3</sub>) / (MA<sub>3</sub> + &epsilon;)
+  </div>
+
+  <p class="no-indent"><strong>3. Raw Market Composite &amp; Normalized Demand-Stability Index</strong> (scaled per city to [0.15, 0.98]):</p>
+  <div class="math-box">
+    S<sub>raw</sub> = 0.45 &middot; g<sub>price</sub> + 0.35 &middot; trend<sub>arr</sub> &minus; 1.2 &middot; CV<sub>6m</sub><br />
+    D<sub>m,c</sub> = 0.15 + 0.83 &middot; (S<sub>raw</sub> &minus; S<sub>min</sub>) / (S<sub>max</sub> &minus; S<sub>min</sub>)
+  </div>
+
+  <p class="no-indent"><strong>4. Multi-Criteria Ranking Score &amp; Viability Gate</strong> (with default <em>w<sub>agro</sub></em> = 0.55, <em>w<sub>mkt</sub></em> = 0.45):</p>
+  <div class="math-box">
+    Score(c) = min(1.0, &nbsp; w<sub>agro</sub> &middot; P(y=c | x) + (1 &minus; w<sub>agro</sub>) &middot; D<sub>m,c</sub> + B<sub>regional</sub>)<br />
+    B<sub>regional</sub> = 0.08 &nbsp; if &nbsp; c &isin; priority(m), &nbsp; else &nbsp; 0
+  </div>
+
+  <p class="no-indent"><strong>5. Haversine Great-Circle Distance</strong> (Earth radius R = 6371.0088 km):</p>
+  <div class="math-box">
+    a = sin&sup2;(&Delta;&phi;/2) + cos(&phi;<sub>1</sub>)cos(&phi;<sub>2</sub>)sin&sup2;(&Delta;&lambda;/2), &nbsp;&nbsp; d = 2R &middot; atan2(&radic;a, &radic;(1 &minus; a))
+  </div>
+
+  <h2 class="page-break" style="margin-top:0;">4.6 Model Training Process</h2>
+  <p>
+    Both training scripts execute deterministically with <code>random_state=42</code>. For agronomic classification (<code>backend/train_agronomic.py</code>), duplicate and out-of-range rows are removed, NPK ratios are appended, and a <strong>stratified 80/20 split</strong> (3,200 train / 800 test) is performed <em>before</em> fitting <code>StandardScaler</code> inside each pipeline to prevent data leakage. For market forecasting (<code>backend/train_market.py</code>), lag and rolling features drop the first three warmup months per series, leaving 11,880 feature rows. A <strong>strict chronological split</strong> at cutoff date <code>2026-06-15</code> reserves 9,360 past records for training and 2,520 future records for out-of-time evaluation. After measuring MAE and RMSE, the regressor is refit on the full series to generate live next-month forecasts persisted in <code>market_summary.json</code>.
+  </p>
+
+  <div class="fig-block" style="margin-top:24px;">
+    <img src="images/fig4_8_training.png" alt="Dual-Model Training Workflow" />
+    <div class="fig-caption">Figure 4.8: Dual-Model Training, Evaluation, and Artifact Persistence Workflow</div>
+  </div>
+</div>
+
+<!-- ==================== CHAPTER 5 ==================== -->
+<div class="chapter">
+  <div class="accent-bar accent-top"></div>
+  <div class="accent-bar accent-bottom"></div>
+
+  <div class="chapter-label">Chapter 5</div>
+  <div class="chapter-title">IMPLEMENTATION DETAILS</div>
+
+  <h2>5.1 Code Snippets</h2>
+  <p>
+    The following excerpts are taken directly from the production AGROSMART codebase, illustrating input validation and NPK feature engineering, multi-criteria ranking with viability gating, and privacy-preserving Haversine geolocation matching.
+  </p>
+
+  <div class="snippet-title">Snippet 5.1: Soil/Weather Validation &amp; NPK Ratio Engineering (<code>backend/preprocessing.py</code>)</div>
+  <pre class="code-box">def add_agronomic_features(df: pd.DataFrame) -> pd.DataFrame:
+    out = df.copy()
+    eps = 1e-5
+    out["N_P_ratio"] = out["N"] / (out["P"] + eps)
+    out["N_K_ratio"] = out["N"] / (out["K"] + eps)
+    out["P_K_ratio"] = out["P"] / (out["K"] + eps)
+    out["NPK_sum"]   = out["N"] + out["P"] + out["K"]
+    return out
+
+def validate_soil_weather_input(payload: dict[str, Any]) -> dict[str, float]:
+    cleaned = {col: float(payload[col]) for col in BASE_AGRO_FEATURES}
+    if not (0.0 &lt;= cleaned["ph"] &lt;= 14.0):
+        raise ValueError("Soil pH must be between 0 and 14.")
+    if cleaned["rainfall"] &lt; 0.0:
+        raise ValueError("Rainfall cannot be negative.")
+    if not (0.0 &lt;= cleaned["humidity"] &lt;= 100.0):
+        raise ValueError("Humidity must be between 0% and 100%.")
+    return cleaned</pre>
+
+  <div class="snippet-title">Snippet 5.2: Multi-Criteria Ranking &amp; Viability Gating (<code>backend/recommender.py</code>)</div>
+  <pre class="code-box">market_score = float(m_info["demand_stability_index"])
+is_regional = crop_id in priority_crops
+regional_bonus = 0.08 if is_regional else 0.0
+combined_score = agro_weight * agro_prob + (1.0 - agro_weight) * market_score + regional_bonus
+
+# Gate out agronomically unviable crops unless fewer than top_n pass
+viable = [c for c in candidates if c["agro_prob"] >= viability_threshold]
+pool = viable if len(viable) >= top_n else sorted(
+    candidates, key=lambda c: c["agro_prob"], reverse=True
+)[: max(top_n + 4, 8)]
+ranked = sorted(pool, key=lambda c: c["combined_score"], reverse=True)[:top_n]</pre>
+
+  <div class="snippet-title page-break" style="margin-top:0;">Snippet 5.3: Local Haversine Nearest-Mandi Matching (<code>backend/location.py</code>)</div>
+  <pre class="code-box">def haversine_km(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
+    lat1_r, lon1_r = math.radians(lat1), math.radians(lon1)
+    lat2_r, lon2_r = math.radians(lat2), math.radians(lon2)
+    dlat, dlon = lat2_r - lat1_r, lon2_r - lon1_r
+    a = (math.sin(dlat / 2.0) ** 2
+         + math.cos(lat1_r) * math.cos(lat2_r) * math.sin(dlon / 2.0) ** 2)
+    return 6371.0088 * 2.0 * math.atan2(math.sqrt(a), math.sqrt(max(0.0, 1.0 - a)))</pre>
+
+  <h2>5.2 Core Application Modules</h2>
+  <ul>
+    <li><strong>Module 1 &ndash; Authentication &amp; Session Management (<code>backend/auth.py</code>, <code>frontend/auth_ui.py</code>):</strong> Manages farmer login, registration, and logout using SQLite (<code>data/users.db</code>). Passwords are stored exclusively as <code>salt_hex$hash_hex</code> digests via <code>PBKDF2-HMAC-SHA256</code> (100,000 iterations, 16-byte random salt) verified with constant-time <code>hmac.compare_digest</code>. A demo account (<code>farmer</code> / <code>agrosmart123</code>) is seeded automatically on startup.</li>
+    <li><strong>Module 2 &ndash; Geolocation &amp; City Reactivity (<code>backend/location.py</code>, <code>frontend/location_component.py</code>):</strong> Uses Streamlit&rsquo;s <code>st.components.v2.component</code> to execute <code>navigator.geolocation</code> directly in the page DOM without iframe blocks or full-page reloads. Detected coordinates are matched locally to the nearest of 9 Karnataka mandis, optionally syncing typical regional climate presets and displaying distance in km.</li>
+    <li><strong>Module 3 &ndash; Recommendation, SHAP &amp; REST API (<code>backend/recommender.py</code>, <code>backend/explainer.py</code>, <code>backend/api.py</code>):</strong> Supports XGBoost, Random Forest, and 50/50 Ensemble scoring, turns <code>shap.TreeExplainer</code> log-odds attributions into plain-language rationale strings, and exposes typed FastAPI endpoints (<code>/health</code>, <code>/metadata</code>, <code>/city-climate/{market}</code>, <code>/recommend</code>, <code>/market-trends/{market}/{commodity}</code>).</li>
+    <li><strong>Module 4 &ndash; Multilingual UI &amp; AI Voice Assistant (<code>backend/i18n.py</code>, <code>frontend/voice_component.py</code>):</strong> Provides offline translations for all 40 crops, 9 cities, UI widgets, SHAP driver labels, farming tips, and voice scripts in English, Kannada, and Hindi. The browser Web Speech API component reads summaries aloud in <code>en-IN</code>, <code>kn-IN</code>, and <code>hi-IN</code> and accepts spoken city/language switch commands.</li>
+  </ul>
+
+  <h2 class="page-break" style="margin-top:0;">5.3 Application Interface &amp; Functional Views</h2>
+  <p>
+    The Streamlit frontend (<code>frontend/app.py</code>, 514 lines) organizes user interaction into four clean, responsive stages:
+  </p>
+  <ol>
+    <li><strong>Authenticated Entry Gate:</strong> Centered Login / Sign-Up card with a top-right language switcher (EN / KN / HI) so farmers can register or sign in using their preferred language immediately.</li>
+    <li><strong>City, GPS &amp; Soil/Weather Control Sidebar:</strong> Features one-tap live GPS mandi detection, city selector (auto-syncing typical regional N, P, K, pH, temperature, humidity, and rainfall presets), model choice (XGBoost / RF / Ensemble), Top-N selector, and an interactive agronomic-vs-market weight slider.</li>
+    <li><strong>Ranked Recommendation &amp; Voice Output Cards:</strong> Displays top-N ranked crops with combined score, agronomic probability, market demand index, regional specialty badge, forecasted modal price, volatility indicator, plain-language SHAP explanation, localized farming tip, and an interactive Play/Stop/Mic AI Voice Assistant widget.</li>
+    <li><strong>Interactive Analytics Tabs:</strong> Plotly visualizations cover score breakdowns, SHAP waterfall/bar attributions, 36-month historical &amp; forecasted mandi prices, and classifier confusion matrices/metrics.</li>
+  </ol>
+
+  <h2 class="page-break" style="margin-top:0;">5.4 Runtime Observations</h2>
+  <p>
+    All benchmarks below were measured directly on the development CPU environment using Python 3.12 with no GPU acceleration (averaged across 5 Karnataka city queries after initial model warm-up).
+  </p>
+
+  <div class="table-caption">Table 5.1: Measured Runtime Latency and Serialized Artifact Sizes</div>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th style="width:44%;">Measurement / Artifact</th>
+        <th style="width:28%;">Observed Value</th>
+        <th style="width:28%;">Remarks</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Cold Model &amp; Summary Load Time</td><td><strong>283.0 ms</strong></td><td>Cached in memory via <code>@st.cache_resource</code></td></tr>
+      <tr><td>XGBoost + SHAP Inference Latency (Avg)</td><td><strong>81.0 ms</strong> (min 77.1, max 86.3 ms)</td><td>Includes ranking &amp; Top-3 SHAP text</td></tr>
+      <tr><td>Random Forest + SHAP Latency (Avg)</td><td><strong>182.7 ms</strong> (min 157.1, max 257.9 ms)</td><td>Higher tree depth &amp; forest size</td></tr>
+      <tr><td><code>agronomic_xgb.joblib</code> / <code>market_xgb.joblib</code></td><td>7,396.0 KB / 616.7 KB</td><td>Compact gradient-boosted artifacts</td></tr>
+      <tr><td><code>agronomic_rf.joblib</code></td><td>45,913.2 KB (~44.8 MB)</td><td>200 deep trees (max depth 16)</td></tr>
+      <tr><td><code>market_summary.json</code> / <code>label_encoder.joblib</code></td><td>103.4 KB / 0.8 KB</td><td>Precomputed city demand indices</td></tr>
+      <tr><td>Automated Pytest Suite (15 Tests)</td><td><strong>15 / 15 PASSED</strong> (36.45 s)</td><td>Auth, GPS, ML, i18n, Voice &amp; API</td></tr>
+    </tbody>
+  </table>
+
+  <h2>5.5 Tools and Libraries Description</h2>
+  <p>
+    <strong>scikit-learn</strong> powers leakage-free <code>Pipeline</code> scaling, stratified splitting, and Random Forest modeling; <strong>XGBoost</strong> delivers both the multi-class agronomic classifier and the chronological market price regressor; <strong>SHAP</strong> computes exact <code>TreeExplainer</code> local attributions; <strong>Pandas &amp; NumPy</strong> handle vectorized feature engineering; <strong>Joblib</strong> serializes trained models; <strong>Streamlit &amp; Plotly</strong> render the reactive, chart-rich dashboard; <strong>FastAPI &amp; Pydantic</strong> expose validated REST APIs; and <strong>SQLite3</strong> paired with standard-library cryptography secures farmer accounts without third-party dependencies.
+  </p>
+</div>
+
+<!-- ==================== CHAPTER 6 ==================== -->
+<div class="chapter">
+  <div class="accent-bar accent-top"></div>
+  <div class="accent-bar accent-bottom"></div>
+
+  <div class="chapter-label">Chapter 6</div>
+  <div class="chapter-title">RESULTS AND ANALYSIS</div>
+
+  <h2>6.1 Performance Metrics</h2>
+  <p>
+    The trained agronomic suitability classifiers were evaluated on the held-out stratified test split (<strong>n = 800</strong>; 20 unseen samples per crop across 40 crops), while the market price forecaster was evaluated on the future chronological hold-out window (<strong>n = 2,520</strong>; post-<code>2026-06-15</code> records). All values reported below are exact outputs extracted from <code>models/agronomic_metrics.json</code> and <code>models/market_metrics.json</code>.
+  </p>
+
+  <div class="table-caption">Table 6.1: Agronomic Suitability Classifier Evaluation Metrics (40 Crops, n<sub>test</sub> = 800)</div>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th style="width:28%;">Evaluation Metric</th>
+        <th style="width:32%;">Formula / Definition</th>
+        <th style="width:20%;">Random Forest</th>
+        <th style="width:20%;">XGBoost</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Accuracy</td><td>(TP + TN) / (TP + TN + FP + FN)</td><td><strong>92.87%</strong> (0.9287)</td><td><strong>93.13%</strong> (0.9313)</td></tr>
+      <tr><td>Precision (Weighted)</td><td>&Sigma; w<sub>i</sub> &middot; TP<sub>i</sub> / (TP<sub>i</sub> + FP<sub>i</sub>)</td><td>0.9312</td><td><strong>0.9329</strong></td></tr>
+      <tr><td>Recall (Weighted)</td><td>&Sigma; w<sub>i</sub> &middot; TP<sub>i</sub> / (TP<sub>i</sub> + FN<sub>i</sub>)</td><td>0.9287</td><td><strong>0.9313</strong></td></tr>
+      <tr><td>F1-Score (Weighted)</td><td>2 &middot; (P &middot; R) / (P + R)</td><td>0.9281</td><td><strong>0.9312</strong></td></tr>
+      <tr><td>Total Misclassifications</td><td>Count of off-diagonal test errors</td><td>57 / 800</td><td><strong>55 / 800</strong></td></tr>
+    </tbody>
+  </table>
+
+  <div class="table-caption">Table 6.2: Market Demand &amp; Price Forecaster Evaluation Metrics (XGBRegressor, Chronological Split)</div>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th style="width:26%;">Metric / Split Parameter</th>
+        <th style="width:24%;">Observed Value</th>
+        <th style="width:50%;">Interpretation</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Chronological Cutoff Date</td><td><code>2026-06-15</code></td><td>Strict past-to-future split preventing temporal leakage</td></tr>
+      <tr><td>Train / Test Sample Count</td><td>9,360 / 2,520</td><td>9 cities &times; 40 crops across rolling future months</td></tr>
+      <tr><td>Mean Absolute Error (MAE)</td><td><strong>&#8377;727.68 / quintal</strong></td><td>Low average error relative to high-value spices (up to &#8377;1.35L/qtl)</td></tr>
+      <tr><td>Root Mean Squared Error (RMSE)</td><td><strong>&#8377;2,400.38 / quintal</strong></td><td>Reflects larger absolute variance of cardamom, pepper &amp; arecanut</td></tr>
+    </tbody>
+  </table>
+
+  <h2 class="page-break" style="margin-top:0;">6.2 Graphs and Experimental Visualizations</h2>
+
+  <div class="fig-block" style="margin-top:14px;">
+    <img src="images/fig6_1_model_comparison.png" alt="Random Forest vs XGBoost Comparison" class="fig-tall" />
+    <div class="fig-caption">Figure 6.1: Performance Comparison of Random Forest vs. XGBoost Classifiers (n = 800)</div>
+  </div>
+
+  <div class="fig-block page-break" style="margin-top:8px;">
+    <img src="images/fig6_2_confusion_matrix.png" alt="XGBoost 40-Crop Confusion Matrix" class="fig-cm" />
+    <div class="fig-caption">Figure 6.2: XGBoost Held-Out Test Set Confusion Matrix Across All 40 Crops (745 / 800 Correct)</div>
+  </div>
+
+  <div class="fig-block page-break" style="margin-top:6px;">
+    <img src="images/fig6_3_market_forecast.png" alt="Market Price Forecasts" class="fig-tall" />
+    <div class="fig-caption">Figure 6.3: Historical Monthly Modal Prices and Next-Month XGBoost Forecasts Across Three Karnataka Mandis</div>
+  </div>
+
+  <div class="fig-block" style="margin-top:26px;">
+    <img src="images/fig6_4_shap_example.png" alt="SHAP Feature Attributions" class="fig-narrow" />
+    <div class="fig-caption">Figure 6.4: Top Local SHAP Feature Attributions for Black Pepper Recommended in Mangaluru</div>
+  </div>
+
+  <div class="fig-block page-break" style="margin-top:6px;">
+    <img src="images/fig6_5_city_comparison.png" alt="City-Reactive Re-Ranking" class="fig-tall" />
+    <div class="fig-caption">Figure 6.5: City-Reactive Crop Re-Ranking Under Identical Soil &amp; Weather Inputs (Hubballi vs. Mysuru)</div>
+  </div>
+
+  <h2 class="page-break" style="margin-top:0;">6.3 Interpretation and Sample Case Studies</h2>
+  <p>
+    <strong>Classifier Accuracy &amp; Confusion Patterns:</strong> Both models achieve strong generalization across 40 diverse crop classes, with XGBoost slightly outperforming Random Forest on every metric (<strong>93.13%</strong> vs. 92.87% accuracy; 55 vs. 57 errors) while producing a <strong>6.2&times; smaller artifact</strong> (7.4 MB vs. 44.8 MB) and running <strong>2.25&times; faster</strong> during SHAP-explained inference (81.0 ms vs. 182.7 ms). Inspection of off-diagonal entries reveals that almost every misclassification occurs between <em>agronomically overlapping sister crops</em>: for XGBoost, the top confused pairs are <code>pepper &harr; cardamom</code> (4 errors), <code>jowar &harr; bajra</code> (4), <code>arecanut &harr; pepper</code> (4), <code>turmeric &harr; sugarcane</code> (3), <code>chilli &harr; tomato</code> (3), and <code>bajra &harr; sesame</code> (3). This confirms the model learns genuine soil-climate similarity rather than spurious noise.
+  </p>
+  <p>
+    <strong>Market Forecasting &amp; Price Scale Effect:</strong> On the future test window (2,520 samples), the XGBoost Regressor achieves MAE = <strong>&#8377;727.68/qtl</strong> and RMSE = <strong>&#8377;2,400.38/qtl</strong>. The gap between RMSE and MAE stems directly from the wide price scale of the 40 commodities: staples like Tomato, Potato, Onion, and Maize trade around &#8377;1,350&ndash;3,450/qtl, whereas plantation spices such as Black Pepper (~&#8377;52,000/qtl) and Cardamom (~&#8377;1,35,000/qtl) drive larger squared deviations during seasonal swings.
+  </p>
+  <p>
+    <strong>Explainability (SHAP) &amp; City Reactivity:</strong> In Figure 6.4, for Mangaluru&rsquo;s coastal climate preset (<code>rainfall=245 mm, pH=5.6, K=80</code>), XGBoost assigns Black Pepper a 99.0% agronomic suitability probability, driven primarily by heavy rainfall (+2.416 log-odds), P/K ratio (+0.629), acidic soil pH (+0.469), and N/P ratio (+0.390). Crucially, Figure 6.5 demonstrates that even when <em>identical</em> soil and weather inputs (<code>N=80, P=48, K=45, T=25&deg;C, H=76%, pH=6.4, R=115 mm</code>) are supplied, switching from Hubballi to Mysuru changes both scores and crop ordering (<code>Chilli &rarr; Chickpea &rarr; Tomato</code> in Hubballi vs. <code>Chilli &rarr; Tomato &rarr; Chickpea</code> in Mysuru), verifying genuine market-driven reactivity.
+  </p>
+
+  <div class="table-caption">Table 6.3: Sample End-to-End XGBoost Recommendations Using Default Regional City Presets</div>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th style="width:16%;">City Mandi</th>
+        <th style="width:18%;">Rank #1 Crop</th>
+        <th style="width:18%;">Rank #2 Crop</th>
+        <th style="width:18%;">Rank #3 Crop</th>
+        <th style="width:30%;">Top Crop Metrics (Score / Forecast)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Davangere</strong></td>
+        <td>Cotton</td>
+        <td>Tomato</td>
+        <td>Rice</td>
+        <td>Combined: 49.8% &bull; Forecast: &#8377;8,548/qtl</td>
+      </tr>
+      <tr>
+        <td><strong>Kalaburagi</strong></td>
+        <td>Groundnut</td>
+        <td>Jowar</td>
+        <td>Sunflower</td>
+        <td>Combined: 86.2% &bull; Forecast: &#8377;6,377/qtl</td>
+      </tr>
+      <tr>
+        <td><strong>Mangaluru</strong></td>
+        <td>Black Pepper</td>
+        <td>Cardamom</td>
+        <td>Rice</td>
+        <td>Combined: 97.0% &bull; Forecast: &#8377;69,292/qtl</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ==================== CHAPTER 7 ==================== -->
+<div class="chapter">
+  <div class="accent-bar accent-top"></div>
+  <div class="accent-bar accent-bottom"></div>
+
+  <div class="chapter-label">Chapter 7</div>
+  <div class="chapter-title">CONCLUSION AND FUTURE WORK</div>
+
+  <h2>7.1 Conclusion</h2>
+  <p>
+    This mini-project designed, implemented, and thoroughly evaluated <strong>AGROSMART</strong> &ndash; an AI-assisted, explainable, multilingual, and voice-enabled crop recommendation platform aligned with <strong>UN SDG 2 (Zero Hunger)</strong>. By unifying leakage-free Random Forest and XGBoost agronomic classifiers (40 crops), a chronologically validated XGBoost market price forecaster (9 Karnataka cities, 36 months), multi-criteria scoring with viability gating, SHAP plain-language explanations, offline English/Kannada/Hindi localization, browser AI voice interaction, privacy-preserving live GPS nearest-mandi matching, and SQLite PBKDF2 authentication, AGROSMART provides a practical, transparent, and hardware-independent decision-support tool ready for smallholder farming communities.
+  </p>
+
+  <h2>7.2 Key Findings</h2>
+  <ul>
+    <li><strong>XGBoost Optimal Deployment Balance:</strong> XGBoost outperformed Random Forest in accuracy (93.13% vs. 92.87%), weighted F1 (0.9312 vs. 0.9281), model compactness (7.4 MB vs. 44.8 MB), and SHAP inference speed (81.0 ms vs. 182.7 ms on CPU).</li>
+    <li><strong>Market Intelligence Changes Decisions:</strong> Integrating normalized per-city Demand-and-Stability indices meaningfully re-ranks agronomically viable crops under identical soil conditions, preventing blind cultivation of low-demand commodities.</li>
+    <li><strong>Offline Localization &amp; Voice Accessibility:</strong> Replacing cloud translation APIs with a structured offline dictionary eliminates network failure points while enabling instant trilingual switching and speech readouts in Kannada, Hindi, and English.</li>
+    <li><strong>Trust &amp; Privacy by Design:</strong> Plain-language SHAP attributions demystify AI logic, while local Haversine matching keeps farmer GPS coordinates completely private on-device.</li>
+  </ul>
+
+  <h2>7.3 Limitations</h2>
+  <ul>
+    <li><strong>Synthetic Benchmark Data:</strong> Although modeled on realistic Karnataka agronomic bounds and AGMARKNET seasonal patterns, both datasets are reproducibly generated rather than live-ingested from physical soil-testing labs or real-time APMC feeds.</li>
+    <li><strong>Static Climate Presets:</strong> City-reactive soil/weather presets reflect typical historical averages rather than live weather forecasts or satellite soil moisture readings.</li>
+    <li><strong>Browser Speech Variance:</strong> Web Speech API TTS/STT voice quality for Kannada (<code>kn-IN</code>) and Hindi (<code>hi-IN</code>) varies slightly across operating systems and browser engines.</li>
+    <li><strong>Single-Scale Error Metric:</strong> Global RMSE in INR/quintal is dominated by high-value plantation spices; normalized percentage errors (e.g., MAPE) per crop group would give finer economic insight.</li>
+  </ul>
+
+  <h2 class="page-break" style="margin-top:0;">7.4 Future Work</h2>
+  <ul>
+    <li><strong>Live AGMARKNET &amp; Weather API Integration:</strong> Connect directly to government Open Data / AGMARKNET feeds and OpenWeatherMap APIs for real-time modal prices, arrivals, and 7-day rainfall forecasts.</li>
+    <li><strong>Leaf Disease Module Integration:</strong> Combine AGROSMART&rsquo;s pre-sowing recommendation engine with a post-sowing CNN leaf-disease detector to provide full-lifecycle crop advisory in one unified platform.</li>
+    <li><strong>Per-Crop Log-Scaled Forecasting:</strong> Train log-transformed targets or separate price-tier regressors (staples vs. spices) to reduce percentage forecast error across extreme commodity price ranges.</li>
+    <li><strong>Progressive Web App (PWA) &amp; IoT Soil Probes:</strong> Package the dashboard as an offline-capable mobile PWA and accept Bluetooth/MQTT readings directly from low-cost NPK and pH soil sensors.</li>
+  </ul>
+</div>
+
+<!-- ==================== REFERENCES ==================== -->
+<div class="chapter">
+  <div class="accent-bar accent-top"></div>
+  <div class="accent-bar accent-bottom"></div>
+
+  <div class="page-heading" style="margin-top:8px; margin-bottom:18px;">REFERENCES</div>
+
+  <ol class="refs">
+    <li>[1] L. Breiman, &ldquo;Random forests,&rdquo; <em>Machine Learning</em>, vol. 45, no. 1, pp. 5&ndash;32, Oct. 2001.</li>
+    <li>[2] T. Chen and C. Guestrin, &ldquo;XGBoost: A scalable tree boosting system,&rdquo; in <em>Proc. 22nd ACM SIGKDD Int. Conf. Knowledge Discovery and Data Mining (KDD)</em>, San Francisco, CA, USA, 2016, pp. 785&ndash;794.</li>
+    <li>[3] S. M. Lundberg and S.-I. Lee, &ldquo;A unified approach to interpreting model predictions,&rdquo; in <em>Advances in Neural Information Processing Systems (NeurIPS)</em>, vol. 30, 2017, pp. 4765&ndash;4774.</li>
+    <li>[4] S. M. Lundberg et al., &ldquo;From local explanations to global understanding with explainable AI for trees,&rdquo; <em>Nature Machine Intelligence</em>, vol. 2, no. 1, pp. 56&ndash;67, Jan. 2020.</li>
+    <li>[5] S. Pudumalar, E. Ramanujam, R. H. Rajashree, C. Kavya, T. Kiruthika, and J. Nisha, &ldquo;Crop recommendation system for precision agriculture,&rdquo; in <em>Proc. 8th Int. Conf. Advanced Computing (ICoAC)</em>, Chennai, India, 2017, pp. 32&ndash;36.</li>
+    <li>[6] N. H. Kulkarni, G. N. Srinivasan, B. M. Sagar, and N. K. Cauvery, &ldquo;Improving crop productivity through a crop recommendation system using ensembling technique,&rdquo; in <em>Proc. 3rd Int. Conf. Computational Systems and Information Technology for Sustainable Solutions (CSITSS)</em>, Bengaluru, India, 2018, pp. 114&ndash;119.</li>
+    <li>[7] A. Kumar, S. Sarkar, and C. Pradhan, &ldquo;Recommendation system for crop identification and pest control technique in agriculture,&rdquo; in <em>Proc. Int. Conf. Communication and Signal Processing (ICCSP)</em>, 2019, pp. 185&ndash;189.</li>
+    <li>[8] R. K. Paul, M. Yeasin, P. Kumar, P. Kumar, M. Balasubramanian, H. S. Roy, A. K. Paul, and A. Gupta, &ldquo;Machine learning techniques for forecasting agricultural prices: A case of brinjal in Odisha, India,&rdquo; <em>PLoS ONE</em>, vol. 17, no. 7, Art. no. e0270553, Jul. 2022.</li>
+    <li>[9] A. Priya, P. Agarwal, and S. K. Sharma, &ldquo;Market-aware crop recommendation using machine learning and explainable AI,&rdquo; <em>Computers and Electronics in Agriculture</em>, vol. 205, 2023.</li>
+    <li>[10] Directorate of Marketing &amp; Inspection (DMI), Ministry of Agriculture &amp; Farmers Welfare, Govt. of India, &ldquo;AGMARKNET: Agricultural Marketing Information Network.&rdquo; [Online]. Available: https://agmarknet.gov.in</li>
+    <li>[11] F. Pedregosa et al., &ldquo;Scikit-learn: Machine learning in Python,&rdquo; <em>Journal of Machine Learning Research</em>, vol. 12, pp. 2825&ndash;2830, 2011.</li>
+    <li>[12] S. Ram&iacute;rez, &ldquo;FastAPI Documentation: Modern, fast web framework for building APIs with Python.&rdquo; [Online]. Available: https://fastapi.tiangolo.com</li>
+    <li>[13] Streamlit Inc., &ldquo;Streamlit Documentation &amp; Custom Components.&rdquo; [Online]. Available: https://docs.streamlit.io</li>
+    <li>[14] W3C Community Group, &ldquo;Web Speech API &amp; Geolocation API Specifications.&rdquo; [Online]. Available: https://w3c.github.io/speech-api/</li>
+  </ol>
+</div>
+
+<!-- ==================== APPENDIX ==================== -->
+<div class="chapter">
+  <div class="accent-bar accent-top"></div>
+  <div class="accent-bar accent-bottom"></div>
+
+  <div class="page-heading" style="margin-top:8px; margin-bottom:14px;">APPENDIX</div>
+
+  <h2>A.1 Sample Multilingual Dictionary Excerpt (<code>backend/i18n.py</code>)</h2>
+  <pre class="code-box">CROP_NAMES = {
+    "ragi":       {"en": "Ragi (Finger Millet)", "kn": "ರಾಗಿ",               "hi": "रागी (मडुआ)"},
+    "pigeonpeas": {"en": "Pigeon Peas (Tur)",    "kn": "ತೊಗರಿ",              "hi": "अरहर (तूर)"},
+    "arecanut":   {"en": "Arecanut",             "kn": "ಅಡಿಕೆ",              "hi": "सुपारी"},
+    "pepper":     {"en": "Black Pepper",         "kn": "ಕಾಳುಮೆಣಸು",          "hi": "काली मिर्च"},
+    "cotton":     {"en": "Cotton",               "kn": "ಹತ್ತಿ",               "hi": "कपास"},
+}
+
+MARKET_NAMES = {
+    "Davangere":  {"en": "Davangere",            "kn": "ದಾವಣಗೆರೆ",           "hi": "दावणगेरे"},
+    "Bengaluru":  {"en": "Bengaluru",            "kn": "ಬೆಂಗಳೂರು",            "hi": "बेंगलुरु"},
+    "Hubballi":   {"en": "Hubballi",             "kn": "ಹುಬ್ಬಳ್ಳಿ",            "hi": "हुबली"},
+}</pre>
+
+  <h2 class="page-break" style="margin-top:0;">A.2 Automated Verification Test Suite Results (<code>pytest tests/ -v</code>)</h2>
+  <p class="no-indent" style="font-size:10.4pt; margin-bottom:10px;">
+    Command executed in project virtual environment (Python 3.12.10, pytest 9.2.0): <strong>15 passed in 36.45 s (0 failed)</strong>.
+  </p>
+
+  <div class="table-caption">Table A.1: Verified Automated Unit &amp; Integration Test Results</div>
+  <table class="data-table" style="font-size:8.2pt; line-height:1.26;">
+    <thead>
+      <tr>
+        <th style="width:9%;">ID</th>
+        <th style="width:19%;">Module / File</th>
+        <th style="width:42%;">Test Case Description</th>
+        <th style="width:19%;">Verification Focus</th>
+        <th style="width:11%; text-align:center;">Result</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td class="nowrap">TC-01</td><td><code>test_auth.py</code></td><td><code>test_password_hashing_and_verification</code></td><td>PBKDF2 salt &amp; verify</td><td style="text-align:center;"><span class="badge-pass">PASS</span></td></tr>
+      <tr><td class="nowrap">TC-02</td><td><code>test_auth.py</code></td><td><code>test_demo_user_seeded_and_authenticated</code></td><td>Demo seed &amp; case-trim</td><td style="text-align:center;"><span class="badge-pass">PASS</span></td></tr>
+      <tr><td class="nowrap">TC-03</td><td><code>test_auth.py</code></td><td><code>test_register_and_validation_rules</code></td><td>SQLite hash &amp; rules</td><td style="text-align:center;"><span class="badge-pass">PASS</span></td></tr>
+      <tr><td class="nowrap">TC-04</td><td><code>test_location.py</code></td><td><code>test_city_coordinates_cover_all_9_markets</code></td><td>All 9 cities mapped</td><td style="text-align:center;"><span class="badge-pass">PASS</span></td></tr>
+      <tr><td class="nowrap">TC-05</td><td><code>test_location.py</code></td><td><code>test_haversine_distance_sanity</code></td><td>BLR&ndash;MYS ~128 km</td><td style="text-align:center;"><span class="badge-pass">PASS</span></td></tr>
+      <tr><td class="nowrap">TC-06</td><td><code>test_location.py</code></td><td><code>test_find_nearest_city_matches_expected_mandis</code></td><td>5 GPS probe checks</td><td style="text-align:center;"><span class="badge-pass">PASS</span></td></tr>
+      <tr><td class="nowrap">TC-07</td><td><code>test_location.py</code></td><td><code>test_validate_coordinates_rejects_out_of_range</code></td><td>Lat/Lon bounds</td><td style="text-align:center;"><span class="badge-pass">PASS</span></td></tr>
+      <tr><td class="nowrap">TC-08</td><td><code>test_location.py</code></td><td><code>test_location_voice_message_multilingual</code></td><td>EN / KN / HI speech</td><td style="text-align:center;"><span class="badge-pass">PASS</span></td></tr>
+      <tr><td class="nowrap">TC-09</td><td><code>test_pipeline.py</code></td><td><code>test_validate_soil_weather_rejects_invalid_inputs</code></td><td>pH &amp; rainfall guard</td><td style="text-align:center;"><span class="badge-pass">PASS</span></td></tr>
+      <tr><td class="nowrap">TC-10</td><td><code>test_pipeline.py</code></td><td><code>test_clean_agronomic_dataframe_filters_anomalies</code></td><td>Anomaly filter + NPK</td><td style="text-align:center;"><span class="badge-pass">PASS</span></td></tr>
+      <tr><td class="nowrap">TC-11</td><td><code>test_pipeline.py</code></td><td><code>test_prepare_market_dataframe_builds_lag_features</code></td><td>40 crops &times; 9 lags</td><td style="text-align:center;"><span class="badge-pass">PASS</span></td></tr>
+      <tr><td class="nowrap">TC-12</td><td><code>test_pipeline.py</code></td><td><code>test_multilingual_translations_cover_all_40_crops</code></td><td>120 crop strings</td><td style="text-align:center;"><span class="badge-pass">PASS</span></td></tr>
+      <tr><td class="nowrap">TC-13</td><td><code>test_pipeline.py</code></td><td><code>test_city_selection_changes_recommended_crops</code></td><td>City market reactivity</td><td style="text-align:center;"><span class="badge-pass">PASS</span></td></tr>
+      <tr><td class="nowrap">TC-14</td><td><code>test_pipeline.py</code></td><td><code>test_voice_summary_generation_multilingual</code></td><td>TTS summary script</td><td style="text-align:center;"><span class="badge-pass">PASS</span></td></tr>
+      <tr><td class="nowrap">TC-15</td><td><code>test_pipeline.py</code></td><td><code>test_fastapi_endpoints</code></td><td>Health/Rec/Trends API</td><td style="text-align:center;"><span class="badge-pass">PASS</span></td></tr>
+    </tbody>
+  </table>
+</div>
+
+</body>
+</html>
